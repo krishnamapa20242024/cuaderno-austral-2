@@ -1,0 +1,5 @@
+---
+import { ESTADOS, type Estado } from '../lib/catalog';
+const { estado } = Astro.props as { estado: Estado };
+---
+<span class={`inline-block rounded-sm px-2 py-0.5 text-xs font-semibold ${ESTADOS[estado].clase}`}>{ESTADOS[estado].etiqueta}</span>

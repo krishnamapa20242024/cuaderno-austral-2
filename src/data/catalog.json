@@ -1,0 +1,647 @@
+{
+ "meta": {
+  "fuente": "API simulada",
+  "version": "1.0",
+  "generado": "2026-12-01"
+ },
+ "autores": [
+  {
+   "id": "valentina-rojas",
+   "nombre": "Valentina Rojas",
+   "rol": "Editora de tecnología",
+   "bio": "Escribe sobre inteligencia artificial, datos y políticas digitales desde hace doce años."
+  },
+  {
+   "id": "matias-cornejo",
+   "nombre": "Matías Cornejo",
+   "rol": "Reportero de negocios",
+   "bio": "Cubre emprendimiento, plataformas y economía de la atención."
+  },
+  {
+   "id": "isidora-pizarro",
+   "nombre": "Isidora Pizarro",
+   "rol": "Científica y divulgadora",
+   "bio": "Doctora en física atmosférica. Explica cómo se mide lo que nos afecta."
+  },
+  {
+   "id": "tomas-ibanez",
+   "nombre": "Tomás Ibáñez",
+   "rol": "Cronista",
+   "bio": "Reportajes largos sobre ciencia, periodismo y ciudad."
+  },
+  {
+   "id": "camila-fuentes",
+   "nombre": "Camila Fuentes",
+   "rol": "Diseñadora editorial",
+   "bio": "Trabaja en tipografía, lectura y diseño de información."
+  }
+ ],
+ "categorias": [
+  {
+   "id": "tecnologia",
+   "nombre": "Tecnología",
+   "descripcion": "Inteligencia artificial, privacidad y software."
+  },
+  {
+   "id": "ciencia",
+   "nombre": "Ciencia",
+   "descripcion": "Clima, salud y energía explicados con datos."
+  },
+  {
+   "id": "cultura",
+   "nombre": "Cultura",
+   "descripcion": "Lectura, crónica y vida de barrio."
+  },
+  {
+   "id": "negocios",
+   "nombre": "Negocios",
+   "descripcion": "Emprendimiento, trabajo y economía digital."
+  },
+  {
+   "id": "diseno",
+   "nombre": "Diseño",
+   "descripcion": "Tipografía, accesibilidad y diseño de información."
+  }
+ ],
+ "etiquetas": [
+  {
+   "id": "ia",
+   "nombre": "Inteligencia artificial"
+  },
+  {
+   "id": "privacidad",
+   "nombre": "Privacidad"
+  },
+  {
+   "id": "datos",
+   "nombre": "Datos"
+  },
+  {
+   "id": "open-source",
+   "nombre": "Código abierto"
+  },
+  {
+   "id": "clima",
+   "nombre": "Clima"
+  },
+  {
+   "id": "energia",
+   "nombre": "Energía"
+  },
+  {
+   "id": "lectura",
+   "nombre": "Lectura"
+  },
+  {
+   "id": "urbanismo",
+   "nombre": "Urbanismo"
+  },
+  {
+   "id": "tipografia",
+   "nombre": "Tipografía"
+  },
+  {
+   "id": "accesibilidad",
+   "nombre": "Accesibilidad"
+  },
+  {
+   "id": "startups",
+   "nombre": "Startups"
+  },
+  {
+   "id": "educacion",
+   "nombre": "Educación"
+  },
+  {
+   "id": "salud",
+   "nombre": "Salud"
+  },
+  {
+   "id": "periodismo",
+   "nombre": "Periodismo"
+  }
+ ],
+ "series": [
+  {
+   "id": "laboratorio-abierto",
+   "nombre": "Laboratorio abierto",
+   "descripcion": "Herramientas y métodos para entender sistemas complejos."
+  },
+  {
+   "id": "chile-digital",
+   "nombre": "Chile Digital",
+   "descripcion": "Cómo se digitaliza el país, de la ciudad al desierto."
+  },
+  {
+   "id": "guia-lector-curioso",
+   "nombre": "Guía del lector curioso",
+   "descripcion": "Hábitos y evidencia para leer mejor."
+  },
+  {
+   "id": "oficios-del-futuro",
+   "nombre": "Oficios del futuro",
+   "descripcion": "Qué cambia en el trabajo cuando cambian las herramientas."
+  }
+ ],
+ "articulos": [
+  {
+   "id": "art-01",
+   "slug": "por-que-los-modelos-de-lenguaje-aprenden-a-equivocarse-con-s",
+   "titulo": "Por qué los modelos de lenguaje aprenden a equivocarse con seguridad",
+   "extracto": "Los modelos premian la respuesta fluida más que la respuesta correcta. Revisamos cómo ocurre y qué pruebas permiten detectarlo.",
+   "categoriaId": "tecnologia",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "ia",
+    "datos"
+   ],
+   "serieId": "laboratorio-abierto",
+   "ordenSerie": 1,
+   "estado": "publicado",
+   "fecha": "2026-11-18",
+   "minutos": 9,
+   "relacionadosIds": [
+    "art-02",
+    "art-14",
+    "art-25"
+   ]
+  },
+  {
+   "id": "art-02",
+   "slug": "guia-practica-para-auditar-un-algoritmo-publico",
+   "titulo": "Guía práctica para auditar un algoritmo público",
+   "extracto": "Cuando el Estado usa un algoritmo para asignar beneficios, ¿cómo se revisa? Un método en seis pasos, con solicitudes de transparencia incluidas.",
+   "categoriaId": "tecnologia",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "ia",
+    "datos",
+    "periodismo"
+   ],
+   "serieId": "laboratorio-abierto",
+   "ordenSerie": 2,
+   "estado": "publicado",
+   "fecha": "2026-11-04",
+   "minutos": 12,
+   "relacionadosIds": [
+    "art-01",
+    "art-21",
+    "art-05"
+   ]
+  },
+  {
+   "id": "art-03",
+   "slug": "lo-que-tu-telefono-sabe-de-ti-antes-del-desayuno",
+   "titulo": "Lo que tu teléfono sabe de ti antes del desayuno",
+   "extracto": "Sueño, ubicación, hábitos de compra: una mañana normal genera cientos de datos. Seguimos el rastro de cada uno.",
+   "categoriaId": "tecnologia",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "privacidad",
+    "datos"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-10-21",
+   "minutos": 7,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-04",
+   "slug": "el-software-libre-en-las-municipalidades-chilenas",
+   "titulo": "El software libre en las municipalidades chilenas",
+   "extracto": "Pocas comunas usan código abierto, pero las que lo hicieron ahorraron licencias y ganaron autonomía técnica.",
+   "categoriaId": "tecnologia",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "open-source",
+    "urbanismo"
+   ],
+   "serieId": "chile-digital",
+   "ordenSerie": 1,
+   "estado": "publicado",
+   "fecha": "2026-10-09",
+   "minutos": 10,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-05",
+   "slug": "santiago-bajo-el-humo-como-se-mide-el-aire-que-respiramos",
+   "titulo": "Santiago bajo el humo: cómo se mide el aire que respiramos",
+   "extracto": "Una red de sensores ciudadanos complementa las estaciones oficiales. Comparamos ambas fuentes y sus márgenes de error.",
+   "categoriaId": "ciencia",
+   "autorId": "isidora-pizarro",
+   "etiquetaIds": [
+    "clima",
+    "datos",
+    "salud"
+   ],
+   "serieId": "chile-digital",
+   "ordenSerie": 2,
+   "estado": "publicado",
+   "fecha": "2026-09-30",
+   "minutos": 11,
+   "relacionadosIds": [
+    "art-06",
+    "art-26",
+    "art-18"
+   ]
+  },
+  {
+   "id": "art-06",
+   "slug": "hidrogeno-verde-en-el-desierto-promesas-y-cuentas",
+   "titulo": "Hidrógeno verde en el desierto: promesas y cuentas",
+   "extracto": "El norte de Chile quiere exportar hidrógeno. Revisamos costos de agua, energía y transporte antes de celebrar.",
+   "categoriaId": "ciencia",
+   "autorId": "isidora-pizarro",
+   "etiquetaIds": [
+    "energia",
+    "clima"
+   ],
+   "serieId": "chile-digital",
+   "ordenSerie": 3,
+   "estado": "publicado",
+   "fecha": "2026-09-12",
+   "minutos": 14,
+   "relacionadosIds": [
+    "art-26",
+    "art-05"
+   ]
+  },
+  {
+   "id": "art-07",
+   "slug": "el-cielo-mas-claro-del-planeta-y-quien-lo-cuida",
+   "titulo": "El cielo más claro del planeta y quién lo cuida",
+   "extracto": "Los observatorios de Atacama dependen de una oscuridad que la expansión urbana empieza a amenazar.",
+   "categoriaId": "ciencia",
+   "autorId": "tomas-ibanez",
+   "etiquetaIds": [
+    "clima",
+    "educacion"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-08-27",
+   "minutos": 8,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-08",
+   "slug": "vacunas-de-arn-mensajero-lo-que-cambio-en-cinco-anos",
+   "titulo": "Vacunas de ARN mensajero: lo que cambió en cinco años",
+   "extracto": "De la emergencia sanitaria a los ensayos contra el cáncer: un balance con los datos disponibles.",
+   "categoriaId": "ciencia",
+   "autorId": "tomas-ibanez",
+   "etiquetaIds": [
+    "salud",
+    "datos"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-08-05",
+   "minutos": 13,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-09",
+   "slug": "una-biblioteca-de-barrio-que-presto-40-000-libros",
+   "titulo": "Una biblioteca de barrio que prestó 40.000 libros",
+   "extracto": "En una población de Valparaíso, una sala de lectura improvisada se volvió el centro de la vida comunitaria.",
+   "categoriaId": "cultura",
+   "autorId": "camila-fuentes",
+   "etiquetaIds": [
+    "lectura",
+    "educacion",
+    "urbanismo"
+   ],
+   "serieId": "guia-lector-curioso",
+   "ordenSerie": 1,
+   "estado": "publicado",
+   "fecha": "2026-07-22",
+   "minutos": 6,
+   "relacionadosIds": [
+    "art-10",
+    "art-11"
+   ]
+  },
+  {
+   "id": "art-10",
+   "slug": "leer-en-papel-o-en-pantalla-que-dice-la-evidencia",
+   "titulo": "Leer en papel o en pantalla: qué dice la evidencia",
+   "extracto": "Los estudios no coinciden del todo. Ordenamos qué se sabe sobre comprensión, fatiga y retención.",
+   "categoriaId": "cultura",
+   "autorId": "camila-fuentes",
+   "etiquetaIds": [
+    "lectura",
+    "accesibilidad",
+    "educacion"
+   ],
+   "serieId": "guia-lector-curioso",
+   "ordenSerie": 2,
+   "estado": "publicado",
+   "fecha": "2026-07-03",
+   "minutos": 9,
+   "relacionadosIds": [
+    "art-09",
+    "art-16"
+   ]
+  },
+  {
+   "id": "art-11",
+   "slug": "como-leer-una-novela-larga-sin-abandonarla",
+   "titulo": "Cómo leer una novela larga sin abandonarla",
+   "extracto": "Cinco hábitos concretos para terminar libros de más de 600 páginas.",
+   "categoriaId": "cultura",
+   "autorId": "camila-fuentes",
+   "etiquetaIds": [
+    "lectura"
+   ],
+   "serieId": "guia-lector-curioso",
+   "ordenSerie": 3,
+   "estado": "publicado",
+   "fecha": "2026-06-14",
+   "minutos": 5,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-12",
+   "slug": "el-regreso-de-la-cronica-latinoamericana",
+   "titulo": "El regreso de la crónica latinoamericana",
+   "extracto": "Revistas pequeñas y newsletters han devuelto el espacio a los textos largos y bien reporteados.",
+   "categoriaId": "cultura",
+   "autorId": "tomas-ibanez",
+   "etiquetaIds": [
+    "periodismo",
+    "lectura"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-05-29",
+   "minutos": 10,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-13",
+   "slug": "por-que-las-startups-chilenas-no-escalan-y-que-hacen-las-que",
+   "titulo": "Por qué las startups chilenas no escalan (y qué hacen las que sí)",
+   "extracto": "Analizamos 300 rondas de inversión para entender dónde se atascan las empresas jóvenes.",
+   "categoriaId": "negocios",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "startups",
+    "datos"
+   ],
+   "serieId": "oficios-del-futuro",
+   "ordenSerie": 1,
+   "estado": "publicado",
+   "fecha": "2026-05-08",
+   "minutos": 12,
+   "relacionadosIds": [
+    "art-14",
+    "art-15"
+   ]
+  },
+  {
+   "id": "art-14",
+   "slug": "trabajar-con-ia-sin-perder-el-criterio",
+   "titulo": "Trabajar con IA sin perder el criterio",
+   "extracto": "Un equipo editorial y uno de ingeniería cuentan qué delegan a la IA y qué no.",
+   "categoriaId": "negocios",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "ia",
+    "educacion",
+    "startups"
+   ],
+   "serieId": "oficios-del-futuro",
+   "ordenSerie": 2,
+   "estado": "publicado",
+   "fecha": "2026-04-17",
+   "minutos": 8,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-15",
+   "slug": "economia-de-la-atencion-cuanto-vale-tu-minuto",
+   "titulo": "Economía de la atención: cuánto vale tu minuto",
+   "extracto": "Las plataformas venden tu tiempo. Estimamos cuánto ingreso publicitario genera un usuario promedio.",
+   "categoriaId": "negocios",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "privacidad",
+    "startups"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-03-30",
+   "minutos": 9,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-16",
+   "slug": "tipografia-legible-reglas-que-si-importan",
+   "titulo": "Tipografía legible: reglas que sí importan",
+   "extracto": "Tamaño, interlínea y ancho de columna: lo que la investigación respalda y lo que es costumbre.",
+   "categoriaId": "diseno",
+   "autorId": "camila-fuentes",
+   "etiquetaIds": [
+    "tipografia",
+    "accesibilidad"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-03-11",
+   "minutos": 7,
+   "relacionadosIds": [
+    "art-17",
+    "art-10"
+   ]
+  },
+  {
+   "id": "art-17",
+   "slug": "disenar-para-personas-con-baja-vision",
+   "titulo": "Diseñar para personas con baja visión",
+   "extracto": "Contraste, zoom y orden de lectura explicados con ejemplos de interfaces reales.",
+   "categoriaId": "diseno",
+   "autorId": "isidora-pizarro",
+   "etiquetaIds": [
+    "accesibilidad",
+    "tipografia"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2026-02-19",
+   "minutos": 8,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-18",
+   "slug": "mapas-de-barrio-diseno-de-informacion-urbana",
+   "titulo": "Mapas de barrio: diseño de información urbana",
+   "extracto": "Cómo se dibuja un mapa que una vecina pueda usar sin manual.",
+   "categoriaId": "diseno",
+   "autorId": "tomas-ibanez",
+   "etiquetaIds": [
+    "urbanismo",
+    "datos"
+   ],
+   "serieId": "chile-digital",
+   "ordenSerie": 4,
+   "estado": "publicado",
+   "fecha": "2026-01-26",
+   "minutos": 9,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-19",
+   "slug": "anatomia-de-un-sistema-de-diseno-abierto",
+   "titulo": "Anatomía de un sistema de diseño abierto",
+   "extracto": "Tres equipos publicaron sus sistemas de diseño. Qué compartieron y qué mantuvieron cerrado.",
+   "categoriaId": "diseno",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "open-source",
+    "tipografia"
+   ],
+   "serieId": "laboratorio-abierto",
+   "ordenSerie": 3,
+   "estado": "publicado",
+   "fecha": "2026-01-08",
+   "minutos": 11,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-20",
+   "slug": "guia-para-un-laboratorio-escolar-de-datos",
+   "titulo": "Guía para un laboratorio escolar de datos",
+   "extracto": "Proyectos de clase con sensores baratos y herramientas libres, listos para aplicar en marzo.",
+   "categoriaId": "ciencia",
+   "autorId": "isidora-pizarro",
+   "etiquetaIds": [
+    "educacion",
+    "datos",
+    "open-source"
+   ],
+   "serieId": "laboratorio-abierto",
+   "ordenSerie": 4,
+   "estado": "programado",
+   "fecha": "2026-12-10",
+   "minutos": 10,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-21",
+   "slug": "periodismo-de-datos-cinco-hojas-de-calculo-que-cambian-una-h",
+   "titulo": "Periodismo de datos: cinco hojas de cálculo que cambian una historia",
+   "extracto": "Plantillas reales que usaron reporteros para cruzar presupuestos, contratos y asistencia.",
+   "categoriaId": "cultura",
+   "autorId": "tomas-ibanez",
+   "etiquetaIds": [
+    "periodismo",
+    "datos"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "programado",
+   "fecha": "2026-12-17",
+   "minutos": 8,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-22",
+   "slug": "ciudades-de-quince-minutos-y-en-latinoamerica",
+   "titulo": "Ciudades de quince minutos, ¿y en Latinoamérica?",
+   "extracto": "Borrador: la idea funciona en ciudades compactas, pero ¿qué pasa con la periferia?",
+   "categoriaId": "diseno",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "urbanismo",
+    "clima"
+   ],
+   "serieId": "chile-digital",
+   "ordenSerie": 5,
+   "estado": "borrador",
+   "fecha": "2026-12-30",
+   "minutos": 10,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-23",
+   "slug": "la-batalla-por-los-estandares-de-privacidad-en-la-region",
+   "titulo": "La batalla por los estándares de privacidad en la región",
+   "extracto": "Borrador: leyes de datos personales en seis países y las brechas que dejan.",
+   "categoriaId": "tecnologia",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "privacidad",
+    "open-source"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "borrador",
+   "fecha": "2026-12-22",
+   "minutos": 11,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-24",
+   "slug": "como-era-hacer-una-startup-en-2015",
+   "titulo": "Cómo era hacer una startup en 2015",
+   "extracto": "Archivo: un recuerdo de cuando el desafío era conseguir una oficina con buen internet.",
+   "categoriaId": "negocios",
+   "autorId": "matias-cornejo",
+   "etiquetaIds": [
+    "startups"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "archivado",
+   "fecha": "2025-03-14",
+   "minutos": 6,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-25",
+   "slug": "tecnologias-que-prometieron-mucho-y-se-quedaron-en-nada",
+   "titulo": "Tecnologías que prometieron mucho y se quedaron en nada",
+   "extracto": "Archivo: del cuarto de realidad virtual a los robots de reparto. ¿Qué aprendimos?",
+   "categoriaId": "tecnologia",
+   "autorId": "valentina-rojas",
+   "etiquetaIds": [
+    "ia",
+    "startups"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "archivado",
+   "fecha": "2024-11-02",
+   "minutos": 7,
+   "relacionadosIds": []
+  },
+  {
+   "id": "art-26",
+   "slug": "energia-solar-en-techos-balance-de-tres-anos",
+   "titulo": "Energía solar en techos: balance de tres años",
+   "extracto": "Cuántas familias instalaron paneles, cuánto ahorraron y qué trámites siguen siendo un freno.",
+   "categoriaId": "ciencia",
+   "autorId": "isidora-pizarro",
+   "etiquetaIds": [
+    "energia",
+    "clima"
+   ],
+   "serieId": null,
+   "ordenSerie": null,
+   "estado": "publicado",
+   "fecha": "2025-12-15",
+   "minutos": 9,
+   "relacionadosIds": []
+  }
+ ]
+}

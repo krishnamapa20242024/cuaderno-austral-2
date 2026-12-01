@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { autores, categorias, etiquetas, series, articulos } from '../lib/catalog';
+const n = (campo: (a: (typeof articulos)[number]) => boolean) => articulos.filter(campo).length;
+const grupos = [
+  { titulo: 'Series', items: series.map((s) => ({ href: `/series/${s.id}`, nombre: s.nombre, total: n((a) => a.serieId === s.id) })) },
+  { titulo: 'Autores', items: autores.map((s) => ({ href: `/autores/${s.id}`, nombre: s.nombre, total: n((a) => a.autorId === s.id) })) },
+  { titulo: 'Categorías', items: categorias.map((s) => ({ href: `/categorias/${s.id}`, nombre: s.nombre, total: n((a) => a.categoriaId === s.id) })) },
+  { titulo: 'Etiquetas', items: etiquetas.map((s) => ({ href: `/etiquetas/${s.id}`, nombre: s.nombre, total: n((a) => a.etiquetaIds.includes(s.id)) })) },
+];
+---
+<Base titulo="Directorio">
+  <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Directorio</h1>
+  <p class="mt-3 max-w-[60ch] font-serif text-lg">Todas las formas de recorrer el catálogo: {articulos.length} artículos conectados por series, autores, categorías y etiquetas.</p>
+  <div class="mt-10 grid gap-10 sm:grid-cols-2">
+    {grupos.map((g) => (
+      <section>
+        <h2 class="border-b border-ink/15 pb-2 text-xl font-extrabold">{g.titulo}</h2>
+        <ul class="mt-3 space-y-1.5">
+          {g.items.map((i) => (
+            <li class="flex justify-between gap-4"><a href={i.href} class="hover:text-signal hover:underline">{i.nombre}</a><span class="text-muted">{i.total}</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

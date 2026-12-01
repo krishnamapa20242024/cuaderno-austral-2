@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+interface Props { titulo?: string; descripcion?: string }
+const { titulo, descripcion = 'Reportajes y guías sobre tecnología, ciencia, cultura, negocios y diseño.' } = Astro.props;
+const pagina = titulo ? `${titulo} · Cuaderno Austral` : 'Cuaderno Austral';
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <title>{pagina}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">Saltar al contenido</a>
+    <header class="border-b border-ink/15">
+      <div class="mx-auto flex max-w-6xl items-baseline justify-between gap-6 px-5 py-5">
+        <a href="/" class="text-2xl font-extrabold tracking-tight">Cuaderno Austral</a>
+        <nav aria-label="Principal" class="flex gap-5 text-sm font-semibold">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined} class="underline-offset-8 hover:underline aria-[current=page]:underline">Explorar</a>
+          <a href="/directorio" aria-current={path === '/directorio' ? 'page' : undefined} class="underline-offset-8 hover:underline aria-[current=page]:underline">Directorio</a>
+          <a href="/cruces" aria-current={path === '/cruces' ? 'page' : undefined} class="underline-offset-8 hover:underline aria-[current=page]:underline">Cruces</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" class="mx-auto max-w-6xl px-5 py-10">
+      <slot />
+    </main>
+    <footer class="border-t border-ink/15">
+      <p class="mx-auto max-w-6xl px-5 py-6 text-sm text-muted">Catálogo servido desde una API simulada (JSON). Contenido ficticio con fines de demostración.</p>
+    </footer>
+  </body>
+</html>

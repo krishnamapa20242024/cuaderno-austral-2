@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { articulos, autores, categorias, etiquetas, series } from '../lib/catalog';
+
+const celda = 'px-3 py-2 text-center tabular-nums';
+const enlace = (q: Record<string, string>) => `/?${new URLSearchParams({ ...q, estado: 'todos' })}`;
+
+// 1) Autor x Categoría
+const autorCat = (a: string, c: string) => articulos.filter((x) => x.autorId === a && x.categoriaId === c).length;
+// 2) Etiqueta x Categoría
+const tagCat = (t: string, c: string) => articulos.filter((x) => x.etiquetaIds.includes(t) && x.categoriaId === c).length;
+// 3) Pares de etiquetas que aparecen juntas
+const pares = new Map<string, number>();
+for (const a of articulos) {
+  const ids = [...a.etiquetaIds].sort();
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const k = `${ids[i]}|${ids[j]}`; pares.set(k, (pares.get(k) ?? 0) + 1);
+  }
+}
+const nombreTag = (id: string) => etiquetas.find((t) => t.id === id)!.nombre;
+const topPares = [...pares.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10)
+  .map(([k, n]) => { const [x, y] = k.split('|'); return { x, y, n }; });
+---
+<Base titulo="Cruces de datos">
+  <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Cruces de datos</h1>
+  <p class="mt-3 max-w-[60ch] font-serif text-lg">Cuántos artículos hay en cada combinación. Cada número abre el explorador con ese cruce aplicado, contando todos los estados.</p>
+
+  <section class="mt-10">
+    <h2 class="text-xl font-extrabold">Autor por categoría</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead><tr class="border-b border-ink/25"><th class="px-3 py-2 text-left font-semibold">Autor</th>{categorias.map((c) => <th class={`${celda} font-semibold`}>{c.nombre}</th>)}</tr></thead>
+        <tbody>
+          {autores.map((a) => (
+            <tr class="border-b border-ink/10"><th scope="row" class="px-3 py-2 text-left font-semibold">{a.nombre}</th>
+              {categorias.map((c) => { const n = autorCat(a.id, c.id); return <td class={celda}>{n ? <a href={enlace({ autor: a.id, categoria: c.id })} class="font-semibold text-signal hover:underline">{n}</a> : <span class="text-ink/30">0</span>}</td>; })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-xl font-extrabold">Etiqueta por categoría</h2>
+    <div class="mt-3 overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead><tr class="border-b border-ink/25"><th class="px-3 py-2 text-left font-semibold">Etiqueta</th>{categorias.map((c) => <th class={`${celda} font-semibold`}>{c.nombre}</th>)}</tr></thead>
+        <tbody>
+          {etiquetas.map((t) => (
+            <tr class="border-b border-ink/10"><th scope="row" class="px-3 py-2 text-left font-semibold">{t.nombre}</th>
+              {categorias.map((c) => { const n = tagCat(t.id, c.id); return <td class={celda}>{n ? <a href={enlace({ etiqueta: t.id, categoria: c.id })} class="font-semibold text-signal hover:underline">{n}</a> : <span class="text-ink/30">0</span>}</td>; })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-xl font-extrabold">Etiquetas que aparecen juntas</h2>
+    <ul class="mt-3 max-w-xl divide-y divide-ink/10 text-sm">
+      {topPares.map((p) => (
+        <li class="flex justify-between gap-4 py-2">
+          <span>{nombreTag(p.x)} + {nombreTag(p.y)}</span>
+          <span class="tabular-nums text-muted">{p.n} {p.n === 1 ? 'artículo' : 'artículos'}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="text-xl font-extrabold">Series por categoría</h2>
+    <ul class="mt-3 space-y-1 text-sm">
+      {series.map((s) => {
+        const cats = categorias.map((c) => ({ c, n: articulos.filter((a) => a.serieId === s.id && a.categoriaId === c.id).length })).filter((x) => x.n);
+        return <li><a href={`/series/${s.id}`} class="font-semibold hover:text-signal hover:underline">{s.nombre}</a>: {cats.map((x) => `${x.c.nombre} (${x.n})`).join(', ')}</li>;
+      })}
+    </ul>
+  </section>
+</Base>

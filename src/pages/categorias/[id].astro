@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Listing from '../../components/Listing.astro';
+import { categorias, deCategoria } from '../../lib/catalog';
+export function getStaticPaths() {
+  return categorias.map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+---
+<Base titulo={e.nombre}>
+  <Listing tipo={'Categoría'} titulo={e.nombre} descripcion={e.descripcion} articulos={deCategoria(e.id)} />
+</Base>

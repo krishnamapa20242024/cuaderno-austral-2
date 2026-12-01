@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import { articulos, autores, categorias, etiquetas, series, ESTADOS, porFechaDesc } from '../lib/catalog';
+
+const facetas = [
+  { clave: 'categoria', titulo: 'Categoría', items: categorias.map((x) => ({ id: x.id, nombre: x.nombre })) },
+  { clave: 'serie', titulo: 'Serie', items: series.map((x) => ({ id: x.id, nombre: x.nombre })) },
+  { clave: 'autor', titulo: 'Autor', items: autores.map((x) => ({ id: x.id, nombre: x.nombre })) },
+  { clave: 'etiqueta', titulo: 'Etiqueta', items: etiquetas.map((x) => ({ id: x.id, nombre: x.nombre })) },
+];
+const estados = [{ id: '', nombre: 'Todos' }, ...Object.entries(ESTADOS).map(([id, v]) => ({ id, nombre: v.etiqueta }))];
+const lista = [...articulos].sort(porFechaDesc);
+const btn = 'flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-sm hover:bg-mist aria-pressed:bg-ink aria-pressed:text-paper disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent';
+---
+<Base titulo="Explorar">
+  <h1 class="max-w-[18ch] text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">Explora el catálogo por cualquier hilo</h1>
+  <p class="mt-4 max-w-[60ch] font-serif text-lg">Combina categoría, serie, autor y etiqueta. Los números de cada filtro se actualizan con lo que ya elegiste.</p>
+
+  <div class="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr]">
+    <aside aria-label="Filtros" class="space-y-6 lg:self-start">
+      <div>
+        <label for="q" class="text-sm font-semibold">Buscar</label>
+        <input id="q" type="search" placeholder="Título, autor, tema…" autocomplete="off"
+          class="mt-1 w-full border border-ink/30 bg-white px-3 py-2 text-sm" />
+      </div>
+      <div>
+        <label for="orden" class="text-sm font-semibold">Ordenar por</label>
+        <select id="orden" class="mt-1 w-full border border-ink/30 bg-white px-3 py-2 text-sm">
+          <option value="recientes">Más recientes</option>
+          <option value="antiguos">Más antiguos</option>
+          <option value="corta">Lectura más corta</option>
+          <option value="az">Título (A–Z)</option>
+        </select>
+      </div>
+      {facetas.map((f) => (
+        <fieldset>
+          <legend class="text-sm font-semibold text-muted">{f.titulo}</legend>
+          <div class="mt-1 space-y-0.5">
+            {f.items.map((i) => (
+              <button type="button" data-facet={f.clave} data-value={i.id} aria-pressed="false" class={btn}>
+                <span>{i.nombre}</span><span data-count class="text-xs opacity-70">0</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <button type="button" id="limpiar" class="text-sm font-semibold underline underline-offset-4 hover:text-signal">Limpiar filtros</button>
+    </aside>
+
+    <section aria-label="Resultados">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Estado de publicación">
+        <span class="mr-1 text-sm font-semibold text-muted">Estado</span>
+        {estados.map((e) => (
+          <button type="button" data-facet="estado" data-value={e.id} aria-pressed="false"
+            class="rounded-full border border-ink/25 px-3 py-1 text-sm font-semibold hover:border-signal aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper">{e.nombre}</button>
+        ))}
+      </div>
+      <p id="total" aria-live="polite" class="mt-4 text-sm text-muted"></p>
+      <div id="lista" class="mt-2">
+        {lista.map((a) => <ArticleRow articulo={a} />)}
+      </div>
+      <div id="vacio" hidden class="border-t border-ink/15 py-10">
+        <p class="text-lg font-extrabold">Ningún artículo coincide con estos filtros.</p>
+        <p class="mt-1 text-muted">Quita un filtro o cambia el estado para ver más resultados.</p>
+        <button type="button" data-reset class="mt-4 bg-ink px-4 py-2 text-sm font-semibold text-paper hover:bg-signal">Limpiar filtros</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const KEYS = ['categoria', 'serie', 'autor', 'etiqueta', 'estado'] as const;
+  type Key = (typeof KEYS)[number];
+  const ATTR: Record<Key, string> = { categoria: 'categoria', serie: 'serie', autor: 'autor', etiqueta: 'etiquetas', estado: 'estado' };
+
+  const lista = document.getElementById('lista')!;
+  const items = [...lista.querySelectorAll<HTMLElement>('[data-item]')];
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-facet]')];
+  const q = document.getElementById('q') as HTMLInputElement;
+  const orden = document.getElementById('orden') as HTMLSelectElement;
+  const total = document.getElementById('total')!;
+  const vacio = document.getElementById('vacio')!;
+
+  const p = new URLSearchParams(location.search);
+  const state: Record<string, string> = {
+    q: p.get('q') ?? '', orden: p.get('orden') ?? 'recientes',
+    categoria: p.get('categoria') ?? '', serie: p.get('serie') ?? '',
+    autor: p.get('autor') ?? '', etiqueta: p.get('etiqueta') ?? '',
+    estado: p.has('estado') ? (p.get('estado') === 'todos' ? '' : p.get('estado')!) : 'publicado',
+  };
+  q.value = state.q; orden.value = state.orden;
+
+  const coincide = (el: HTMLElement, value: string, key: Key) =>
+    key === 'etiqueta' ? (el.dataset.etiquetas ?? '').split(' ').includes(value) : el.dataset[ATTR[key]] === value;
+
+  const pasa = (el: HTMLElement, omitir?: Key) =>
+    (!state.q || (el.dataset.buscable ?? '').includes(state.q.toLowerCase())) &&
+    KEYS.every((k) => k === omitir || !state[k] || coincide(el, state[k], k));
+
+  const sorters: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+    recientes: (a, b) => b.dataset.fecha!.localeCompare(a.dataset.fecha!),
+    antiguos: (a, b) => a.dataset.fecha!.localeCompare(b.dataset.fecha!),
+    corta: (a, b) => Number(a.dataset.minutos) - Number(b.dataset.minutos),
+    az: (a, b) => a.dataset.titulo!.localeCompare(b.dataset.titulo!, 'es'),
+  };
+
+  function render() {
+    let visibles = 0;
+    for (const el of items) { const ok = pasa(el); el.hidden = !ok; if (ok) visibles++; }
+    lista.append(...[...items].sort(sorters[state.orden] ?? sorters.recientes));
+    for (const b of botones) {
+      const key = b.dataset.facet as Key, value = b.dataset.value!;
+      b.setAttribute('aria-pressed', String(state[key] === value));
+      const c = b.querySelector('[data-count]');
+      if (c) {
+        const n = items.filter((el) => pasa(el, key) && coincide(el, value, key)).length;
+        c.textContent = String(n);
+        b.disabled = n === 0 && state[key] !== value;
+      }
+    }
+    total.textContent = `${visibles} ${visibles === 1 ? 'artículo' : 'artículos'}`;
+    vacio.hidden = visibles > 0;
+    const u = new URLSearchParams();
+    if (state.q) u.set('q', state.q);
+    if (state.orden !== 'recientes') u.set('orden', state.orden);
+    for (const k of KEYS) if (k !== 'estado' && state[k]) u.set(k, state[k]);
+    if (state.estado !== 'publicado') u.set('estado', state.estado || 'todos');
+    history.replaceState(null, '', u.size ? `?${u}` : location.pathname);
+  }
+
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.facet as Key, v = b.dataset.value!;
+    state[k] = state[k] === v ? '' : v;
+    render();
+  }));
+  q.addEventListener('input', () => { state.q = q.value.trim(); render(); });
+  orden.addEventListener('change', () => { state.orden = orden.value; render(); });
+  const reset = () => {
+    Object.assign(state, { q: '', categoria: '', serie: '', autor: '', etiqueta: '', estado: 'publicado' });
+    q.value = ''; render();
+  };
+  document.getElementById('limpiar')!.addEventListener('click', reset);
+  document.querySelector('[data-reset]')!.addEventListener('click', reset);
+  render();
+</script>
